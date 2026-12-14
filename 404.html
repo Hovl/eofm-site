@@ -3,6 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){
+  // Old-link router: every path the original site or earlier build rounds
+  // shipped is mapped to its new-structure page and replaced instantly.
+  // Works on the github.io project deploy and on a future domain-root deploy.
+  var marker='/eofm-website/';
+  var path=location.pathname, at=path.indexOf(marker);
+  var root= at>=0 ? marker : '/';
+  var key= at>=0 ? path.slice(at+marker.length-1) : path;
+  try{key=decodeURIComponent(key);}catch(e){}
+  var map={
+    '/about/':'about.html',
+    '/about-us-1/':'about-us-1.html',
+    '/cart':'index.html',
+    '/cart/':'index.html',
+    '/contact':'about-us-1.html',
+    '/contact/':'about-us-1.html',
+    '/daghan/':'daghan.html',
+    '/events':'interviews.html',
+    '/events/':'interviews.html',
+    '/gallery/':'gallery.html',
+    '/interviews/':'interviews.html',
+    '/interviews/daghan':'daghan.html',
+    '/interviews/daghan/':'daghan.html',
+    '/interviews/ollu':'ollu.html',
+    '/interviews/ollu/':'ollu.html',
+    '/interviews/sofia':'sofia.html',
+    '/interviews/sofia/':'sofia.html',
+    '/newsletter/':'newsletter.html',
+    '/ollu/':'ollu.html',
+    '/sereno-sofia-parazi-photography/':'sereno-sofia-parazi-photography.html',
+    '/sofia/':'sofia.html'
+  };
+  document.write('<base href="'+root+'">');
+  var t=map[key];
+  if(t){
+    document.write('<meta http-equiv="refresh" content="0; url='+root+t+'"><link rel="canonical" href="'+root+t+'">');
+    location.replace(root+t);
+  }
+})();
+</script>
 <title>Page not found | Echoes of Future Matter</title>
 
 <link rel="icon" href="assets/img/logo.png">
@@ -15,12 +56,23 @@
 <button class="menu-btn" aria-expanded="false" aria-label="Toggle menu">Menu</button>
 <nav class="main" aria-label="Main">
 <a href="about.html" class="">About</a>
-<a href="interviews.html" class="">Interviews &amp; Events</a>
+<a href="interviews.html" class="">Interviews & Events</a>
 <a href="gallery.html" class="">Gallery</a>
 <a href="about-us-1.html" class="">Contact</a>
 </nav>
 </div></div></header>
-<main id="top"><section class="block" style="padding-top:48px"><div class="wrap"><h1>Page not found</h1><p>That page could not be found.</p><p><a href="index.html">Back to home</a></p></div></section></main>
+<main id="top"><section class="block" style="padding-top:48px"><div class="wrap"><h1>Page not found</h1><p>That page could not be found.</p><p><a href="index.html">Back to home</a></p>
+<h2>Moved pages</h2>
+<p>Old links land here and continue to their page:</p>
+<ul>
+<li><a href="index.html">/cart</a></li>
+<li><a href="about-us-1.html">/contact</a></li>
+<li><a href="interviews.html">/events</a></li>
+<li><a href="daghan.html">/interviews/daghan</a></li>
+<li><a href="ollu.html">/interviews/ollu</a></li>
+<li><a href="sofia.html">/interviews/sofia</a></li>
+</ul>
+</div></section></main>
 <footer class="site"><div class="wrap">Echoes of Future Matter · <a href="mailto:info@echofuturematter.com">info@echofuturematter.com</a></div></footer>
 <button class="backtop" aria-label="Back to top">↑ Top</button>
 <script src="assets/main.js"></script>
