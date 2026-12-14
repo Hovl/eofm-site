@@ -37,9 +37,14 @@ document.addEventListener('DOMContentLoaded',function(){
   if(bt){window.addEventListener('scroll',function(){bt.classList.toggle('show',window.scrollY>400);});
     bt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});}
 
-  // hero live animation: the original hero image, animated live.
-  // Slow zoom drift + topographic slice ripple + moving light sweep + grain,
-  // with pointer parallax. Vanilla canvas 2D, ~30fps, pauses offscreen/hidden.
+  // hero animation: "echo study" over the original hero image.
+  // The image stays visible and breathes slowly; generative topographic echo
+  // contours emanate across it (elevation-line wobble, paper-white with an
+  // ink-engraved companion stroke), a survey scan reads the terrain once per
+  // cycle, and an IBM Plex Mono specimen readout with crop marks frames the
+  // composition in the site's meta language. Vanilla canvas 2D at
+  // requestAnimationFrame rate, pauses offscreen/hidden, and draws the static
+  // image only under prefers-reduced-motion.
   var hero=document.querySelector('.hero'),cv=document.getElementById('heroCanvas');
   if(hero&&cv&&cv.getContext){
     var ctx=cv.getContext('2d');
@@ -50,43 +55,112 @@ document.addEventListener('DOMContentLoaded',function(){
     var DPR=Math.min(window.devicePixelRatio||1,1.5),W=0,H=0,px=0,py=0,tx=0,ty=0;
     var grainC=document.createElement('canvas');grainC.width=grainC.height=96;
     (function(){var g=grainC.getContext('2d'),d=g.createImageData(96,96);
-      for(var i=0;i<d.data.length;i+=4){var v=90+Math.random()*150;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;}
+      for(var i=0;i<d.data.length;i+=4){var v=150+Math.random()*105;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255;}
       g.putImageData(d,0,0);})();
     var grainPat=null;
+    var fontsReady=false;
+    if(document.fonts&&document.fonts.load){
+      document.fonts.load('11px "IBM Plex Mono"').then(function(){fontsReady=true;},function(){fontsReady=true;});
+    }else{fontsReady=true;}
     function size(){var r=hero.getBoundingClientRect();
       W=Math.max(1,Math.round(r.width*DPR));H=Math.max(1,Math.round(r.height*DPR));
       cv.width=W;cv.height=H;}
     size();
     window.addEventListener('resize',function(){size();if(reduce&&state.imgLoaded)draw(2000);});
     hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();
-      tx=((e.clientX-r.left)/r.width-0.5)*26*DPR;ty=((e.clientY-r.top)/r.height-0.5)*16*DPR;});
+      tx=((e.clientX-r.left)/r.width-0.5)*22*DPR;ty=((e.clientY-r.top)/r.height-0.5)*13*DPR;});
     hero.addEventListener('pointerleave',function(){tx=0;ty=0;});
+    // one echo contour: wobbling closed loop, wider than tall (terrain lines)
+    function ringPath(c,cx,cy,r,phase){
+      var N=64;
+      c.beginPath();
+      for(var i=0;i<=N;i++){
+        var ang=i/N*Math.PI*2;
+        var w=1+0.13*Math.sin(3*ang+phase)+0.075*Math.sin(5*ang-phase*1.31)+0.045*Math.sin(9*ang+phase*0.63);
+        var x=cx+Math.cos(ang)*r*w*1.35,y=cy+Math.sin(ang)*r*w*0.85;
+        if(i===0)c.moveTo(x,y);else c.lineTo(x,y);
+      }
+      c.closePath();
+    }
+    function cropMark(x,y,dx,dy,len){
+      ctx.beginPath();
+      ctx.moveTo(x,y+dy*len);ctx.lineTo(x,y);ctx.lineTo(x+dx*len,y);
+      ctx.stroke();
+    }
     function draw(t){
       if(!state.imgLoaded)return;
-      px+=(tx-px)*0.06;py+=(ty-py)*0.06;
-      var zoom=1.06+0.05*Math.sin(t*0.00006);
+      px+=(tx-px)*0.05;py+=(ty-py)*0.05;
+      // base: the original hero image, breathing slowly, always visible
+      var zoom=1.03+0.015*Math.sin(t*0.00005);
       var ir=img.width/img.height,cr=W/H,dw,dh;
       if(ir>cr){dh=H*zoom;dw=dh*ir;}else{dw=W*zoom;dh=dw/ir;}
-      var ox=(W-dw)/2+px,oy=(H-dh)/2+py;
       ctx.clearRect(0,0,W,H);
-      var slice=Math.max(2,Math.round(3*DPR));
-      for(var y=0;y<H;y+=slice){
-        var off=Math.sin(y*0.006/DPR+t*0.0011)*(7*DPR)+Math.sin(y*0.017/DPR-t*0.0007)*(3.5*DPR);
-        var sy=(y-oy)/dh*img.height,sh=slice/dh*img.height;
-        ctx.drawImage(img,0,sy,img.width,sh,ox+off,y,dw,slice+1);
+      ctx.drawImage(img,(W-dw)/2+px,(H-dh)/2+py,dw,dh);
+      if(!reduce){
+        // echo contours emanating from a slow-drifting focal point
+        var fx=W*(0.60+0.10*Math.sin(t*0.0000693))+px*2.2,
+            fy=H*(0.54+0.10*Math.cos(t*0.0000431))+py*2.2;
+        var RINGS=5,LIFE=9500,maxR=Math.max(W,H)*0.62;
+        for(var k=0;k<RINGS;k++){
+          var g=((t+k*LIFE/RINGS)%LIFE)/LIFE;
+          var e=1-Math.pow(1-g,2.2);
+          var r=maxR*(0.055+0.945*e);
+          var a=Math.sin(Math.PI*g);
+          if(a<=0.012)continue;
+          var phase=t*0.00057+k*1.7;
+          ringPath(ctx,fx,fy,r,phase);
+          ctx.lineWidth=Math.max(1,1.3*DPR);
+          ctx.strokeStyle='rgba(250,250,250,'+(a*0.5).toFixed(3)+')';
+          ctx.stroke();
+          ctx.save();ctx.translate(1.5*DPR,1.5*DPR);
+          ctx.strokeStyle='rgba(28,28,33,'+(a*0.28).toFixed(3)+')';
+          ctx.stroke();ctx.restore();
+        }
+        // survey scan: soft band with a bright seam reading the terrain
+        var sPer=8200,sg=(t%sPer)/sPer;
+        if(sg<0.55){
+          var sy=sg/0.55*(H+240*DPR)-120*DPR,bandH=120*DPR;
+          var lg=ctx.createLinearGradient(0,sy-bandH,0,sy+bandH*0.35);
+          lg.addColorStop(0,'rgba(250,250,250,0)');
+          lg.addColorStop(0.72,'rgba(250,250,250,0.09)');
+          lg.addColorStop(0.78,'rgba(250,250,250,0.26)');
+          lg.addColorStop(0.80,'rgba(250,250,250,0.09)');
+          lg.addColorStop(1,'rgba(250,250,250,0)');
+          ctx.fillStyle=lg;ctx.fillRect(0,sy-bandH,W,bandH*1.35);
+        }
+        // crop marks + specimen readout (IBM Plex Mono, site meta language)
+        var m=Math.round(18*DPR),L=Math.round(15*DPR);
+        ctx.lineWidth=Math.max(1,1*DPR);
+        ctx.strokeStyle='rgba(40,40,42,0.35)';
+        cropMark(m,m,1,1,L);cropMark(W-m,m,-1,1,L);
+        cropMark(m,H-m,1,-1,L);cropMark(W-m,H-m,-1,-1,L);
+        ctx.strokeStyle='rgba(250,250,250,0.6)';
+        ctx.save();ctx.translate(-1,-1);
+        cropMark(m,m,1,1,L);cropMark(W-m,m,-1,1,L);
+        cropMark(m,H-m,1,-1,L);cropMark(W-m,H-m,-1,-1,L);
+        ctx.restore();
+        if(fontsReady&&W/DPR>720){
+          var idx=('0'+((Math.floor(t/2400)%99)+1)).slice(-2);
+          ctx.textAlign='right';ctx.textBaseline='top';
+          ctx.font=(Math.round(11*DPR))+'px "IBM Plex Mono", ui-monospace, monospace';
+          var lines=['ECHOES OF FUTURE MATTER','SPECULATIVE FUTURES OF MAKING','ECHO '+idx+' / MATTER SCAN'];
+          for(var li=0;li<lines.length;li++){
+            var ly=m+4*DPR+li*16*DPR;
+            ctx.fillStyle='rgba(40,40,42,0.4)';ctx.fillText(lines[li],W-m+1,ly+1);
+            ctx.fillStyle='rgba(250,250,250,0.72)';ctx.fillText(lines[li],W-m,ly);
+          }
+          ctx.textAlign='left';
+        }
+        // grain
+        if(!grainPat)grainPat=ctx.createPattern(grainC,'repeat');
+        ctx.save();ctx.globalAlpha=0.045;ctx.translate((t*0.028)%96,(t*0.019)%96);
+        ctx.fillStyle=grainPat;ctx.fillRect(-96,-96,W+192,H+192);ctx.restore();
       }
-      var sweep=((t*0.02)%(W*2.2))-W*0.6;
-      var g=ctx.createLinearGradient(sweep-260*DPR,0,sweep+260*DPR,H*0.4);
-      g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(0.5,'rgba(255,255,255,0.10)');g.addColorStop(1,'rgba(255,255,255,0)');
-      ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-      if(!grainPat)grainPat=ctx.createPattern(grainC,'repeat');
-      ctx.save();ctx.globalAlpha=0.05;ctx.translate((t*0.03)%96,(t*0.021)%96);
-      ctx.fillStyle=grainPat;ctx.fillRect(-96,-96,W+192,H+192);ctx.restore();
       state.frames++;state.t=t;
       document.documentElement.setAttribute('data-hero-frames',String(state.frames));
     }
-    var running=true,last=0;
-    function loop(t){if(!running||reduce)return;if(t-last>33){last=t;draw(t);}requestAnimationFrame(loop);}
+    var running=true;
+    function loop(t){if(!running||reduce)return;draw(t);requestAnimationFrame(loop);}
     var img=new Image();
     img.onload=function(){
       state.imgLoaded=true;
