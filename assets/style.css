@@ -204,6 +204,7 @@ img.crop{width:100%;object-fit:cover;display:block}
 .notice{font-family:var(--metaf);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-top:12px}
 .newsnote{font-family:var(--metaf);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-top:12px}
 .bdframe{display:none;width:0;height:0;border:0}
+.bd-embed{display:block;width:100%;height:220px;border:1px solid var(--line);background:var(--paper)}
 
 /* ---------- team ---------- */
 .team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(30px,4vw,64px)}
