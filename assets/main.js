@@ -37,6 +37,40 @@ document.addEventListener('DOMContentLoaded',function(){
   if(bt){window.addEventListener('scroll',function(){bt.classList.toggle('show',window.scrollY>400);});
     bt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});}
 
+  // newsletter signup: small email-format gate in front of the Buttondown
+  // widget. A malformed address gets a visible error and no submit; a
+  // well-formed address passes through to the widget, which is loaded here
+  // and left untouched (it carries Buttondown's own confirmation, already-
+  // subscribed and challenge UI). No fetch on the form endpoint.
+  var EMAIL_RE=/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
+  document.querySelectorAll('[data-news-form]').forEach(function(form){
+    var input=form.querySelector('input[type="email"]');
+    var err=form.querySelector('.formerror');
+    var wrap=form.parentNode.querySelector('[data-bd-wrap]');
+    if(!input||!err)return;
+    function show(msg){err.textContent=msg;err.hidden=false;input.setAttribute('aria-invalid','true');input.focus();}
+    function clear(){err.hidden=true;err.textContent='Enter a valid email address, like name@example.com.';input.removeAttribute('aria-invalid');}
+    input.addEventListener('input',clear);
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var v=(input.value||'').replace(/^\s+|\s+$/g,'');
+      if(!v){show('Enter your email address.');return;}
+      if(!EMAIL_RE.test(v)){show('Enter a valid email address, like name@example.com.');return;}
+      clear();
+      if(!wrap)return;
+      var hint=wrap.querySelector('[data-handoff]');
+      var copied=false;
+      try{
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v);copied=true;}
+      }catch(err2){copied=false;}
+      if(hint){hint.textContent=copied?'Finish below: paste your address and press Subscribe.':'Finish below: enter your address and press Subscribe.';}
+      var frame=wrap.querySelector('iframe');
+      if(frame&&!frame.src&&frame.getAttribute('data-src')){frame.src=frame.getAttribute('data-src');}
+      form.hidden=true;
+      wrap.hidden=false;
+    });
+  });
+
   // hero animation: "echo study" over the original hero image.
   // The image stays visible and breathes slowly; generative topographic echo
   // contours emanate across it (elevation-line wobble, paper-white with an
