@@ -182,15 +182,3 @@ document.addEventListener('DOMContentLoaded',function(){
   }
 });
 
-/* ---- newsletter signup: post in place via hidden iframe, inline success ---- */
-document.addEventListener('DOMContentLoaded',function(){
-  document.querySelectorAll('form.newsform[target]').forEach(function(f){
-    var note=f.parentNode&&f.parentNode.querySelector('.newsnote');
-    var frame=document.querySelector('iframe[name="'+f.getAttribute('target')+'"]');
-    if(!note||!frame)return;
-    var sent=false,shown=false;
-    function show(){if(!shown){shown=true;note.hidden=false;}}
-    frame.addEventListener('load',function(){if(sent)show();});
-    f.addEventListener('submit',function(){sent=true;setTimeout(show,2500);});
-  });
-});

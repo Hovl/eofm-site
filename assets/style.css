@@ -190,20 +190,7 @@ img.crop{width:100%;object-fit:cover;display:block}
 
 /* ---------- newsletter / forms ---------- */
 .newsbox{background:var(--accent);padding:clamp(26px,4vw,56px);border:1px solid var(--line)}
-.newsform{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-.newsform input{
-  font-family:var(--mono);font-size:1rem;padding:13px 16px;
-  border:1px solid var(--ink);background:var(--paper);color:var(--ink);flex:1 1 240px;
-}
-.newsform button{
-  border:1px solid var(--ink);background:var(--ink);color:var(--paper);
-  font-family:var(--metaf);font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;
-  padding:13px 24px;cursor:pointer;transition:background .2s,color .2s;
-}
-.newsform button:hover{background:none;color:var(--ink)}
 .notice{font-family:var(--metaf);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-top:12px}
-.newsnote{font-family:var(--metaf);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-top:12px}
-.bdframe{display:none;width:0;height:0;border:0}
 .bd-embed{display:block;width:100%;height:220px;border:1px solid var(--line);background:var(--paper)}
 
 /* ---------- team ---------- */
