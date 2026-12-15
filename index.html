@@ -106,12 +106,15 @@
 <section class="block" id="signup"><div class="wrap"><div class="newsbox">
 <h2 style="margin-bottom:8px">Sign up for future events</h2>
 <p>Get brief updates on events, interviews, and projects.</p>
-<form class="newsform" action="https://buttondown.com/api/emails/embed-subscribe/echoesoffuturematter" method="post">
+<form class="newsform" action="https://buttondown.com/api/emails/embed-subscribe/echoesoffuturematter" method="post" target="bd-frame">
 <label class="meta" for="news-email" style="width:100%">Email</label>
 <input type="email" id="news-email" name="email" placeholder="you@example.com" required>
+<input type="hidden" name="embed" value="1">
 <button type="submit">Sign up</button>
 </form>
-<p class="notice">This preview build opens your mail client rather than submitting to a server. The signup form on the production site will connect to the live newsletter service.</p>
+<iframe name="bd-frame" class="bdframe" title="Newsletter signup" aria-hidden="true"></iframe>
+<p class="newsnote" hidden>Thank you. Check your inbox to confirm your subscription.</p>
+<p class="notice">The form submits to our newsletter service; confirm via the double opt-in email.</p>
 </div></div></section>
 <section class="block" id="dual"><div class="wrap"><h2>From Speculation to Market</h2>
 <div class="dual">
@@ -122,12 +125,12 @@
 <section class="block" id="journey"><div class="wrap">
 <h2>Follow our journey</h2>
 <p class="meta"><a href="https://www.instagram.com/echoes_of_future_matter/" rel="noopener" target="_blank">@echoes_of_future_matter</a></p>
-<ul class="iglinks">
-<li><a href="https://www.instagram.com/p/DUWQMtvkiTz/" rel="noopener" target="_blank">Instagram post</a></li>
-<li><a href="https://www.instagram.com/p/DWCZvwNEkqT/" rel="noopener" target="_blank">Instagram post</a></li>
-<li><a href="https://www.instagram.com/p/DY53XosmuNX/" rel="noopener" target="_blank">Instagram post</a></li>
-<li><a href="https://www.instagram.com/p/DZVi9sOEpKD/" rel="noopener" target="_blank">Instagram post</a></li>
-</ul>
+<div class="iggrid">
+<a class="igcard" href="https://www.instagram.com/p/DZVi9sOEpKD/" rel="noopener" target="_blank"><img src="assets/img/ig-bay-recap.jpeg" alt="Instagram post: highlights from the second EoFM panel on Bay Locality"></a>
+<a class="igcard" href="https://www.instagram.com/p/DY53XosmuNX/" rel="noopener" target="_blank"><img src="assets/img/ig-bay-announce.jpeg" alt="Instagram post: announcement of the Bay Locality event at San Francisco Design Week"></a>
+<a class="igcard" href="https://www.instagram.com/p/DWCZvwNEkqT/" rel="noopener" target="_blank"><img src="assets/img/ig-sofia.jpeg" alt="Instagram post: Sofia Hagen interview"></a>
+<a class="igcard" href="https://www.instagram.com/p/DUWQMtvkiTz/" rel="noopener" target="_blank"><img src="assets/img/ig-ollu.jpeg" alt="Instagram post: Oluseun Taiwo interview"></a>
+</div>
 </div></section>
 <section class="block" id="contact"><div class="wrap">
 <h2>Get in touch.</h2>

@@ -202,6 +202,8 @@ img.crop{width:100%;object-fit:cover;display:block}
 }
 .newsform button:hover{background:none;color:var(--ink)}
 .notice{font-family:var(--metaf);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-top:12px}
+.newsnote{font-family:var(--metaf);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-top:12px}
+.bdframe{display:none;width:0;height:0;border:0}
 
 /* ---------- team ---------- */
 .team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(30px,4vw,64px)}
@@ -239,6 +241,9 @@ footer.site{
 footer.site a{color:var(--ink)}
 ul.iglinks{list-style:none;padding:0;margin:18px 0 0;display:flex;gap:22px;flex-wrap:wrap}
 ul.iglinks a{font-family:var(--metaf);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.iggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,1.4vw,18px);margin:18px 0 0}
+.igcard img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:opacity .2s}
+.igcard:hover img{opacity:.82}
 
 .backtop{
   position:fixed;bottom:22px;right:22px;z-index:60;
@@ -260,6 +265,7 @@ ul.iglinks a{font-family:var(--metaf);font-size:.78rem;letter-spacing:.14em;text
   .hero-overlay .lede{grid-column:1;grid-row:3;justify-self:start;text-align:left;max-width:24ch}
   .feed-item{grid-template-columns:1fr;gap:16px}
   .gal-grid{grid-template-columns:repeat(2,1fr)}
+  .iggrid{grid-template-columns:repeat(2,1fr)}
   .artifacts{grid-template-columns:1fr}
   .dual{flex-direction:column}
   .team-grid{grid-template-columns:1fr}
