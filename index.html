@@ -106,20 +106,15 @@
 <section class="block" id="signup"><div class="wrap"><div class="newsbox">
 <h2 style="margin-bottom:8px">Sign up for future events</h2>
 <p>Get brief updates on events, interviews, and projects.</p>
-<form class="newsform" data-news-form method="get" novalidate>
+<form class="newsform" data-news-form action="https://buttondown.com/api/emails/embed-subscribe/echoesoffuturematter" method="post" novalidate>
 <label class="newslabel" for="nl-email">Email</label>
 <div class="newsrow">
 <input class="newsinput" id="nl-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" inputmode="email" aria-describedby="nl-error">
 <button class="newsbtn" type="submit">Sign up</button>
 </div>
 <p class="formerror" id="nl-error" role="alert" hidden>Enter a valid email address, like name@example.com.</p>
-<noscript><p class="notice">Please enable JavaScript to sign up for the newsletter.</p></noscript>
 </form>
-<div class="bd-wrap" data-bd-wrap hidden>
-<p class="notice" data-handoff tabindex="-1" role="status">Finish below: enter your address and press Subscribe.</p>
-<iframe class="bd-embed" data-src="https://buttondown.com/echoesoffuturematter?as_embed=true" title="Newsletter signup" scrolling="no"></iframe>
-</div>
-<p class="notice">The form submits to our newsletter service; confirm via the double opt-in email. Trouble subscribing? Email info@echofuturematter.com.</p>
+<p class="notice">The form submits to our newsletter service; confirm via the double opt-in email. Trouble subscribing? <a href="contact.html">Contact us.</a></p>
 </div></div></section>
 <section class="block" id="dual"><div class="wrap"><h2>From Speculation to Market</h2>
 <div class="dual">
