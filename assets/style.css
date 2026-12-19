@@ -204,7 +204,7 @@ img.crop{width:100%;object-fit:cover;display:block}
 /* ---------- team ---------- */
 .team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(30px,4vw,64px)}
 .team-card{margin:0}
-.team-card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.team-card img{aspect-ratio:4/3;object-fit:cover;object-position:center 15%;width:100%}
 .team-card .role{
   font-family:var(--metaf);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
   color:var(--ink-soft);margin:14px 0 12px;
