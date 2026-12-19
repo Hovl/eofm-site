@@ -106,7 +106,7 @@
 <section class="block" id="signup"><div class="wrap"><div class="newsbox">
 <h2 style="margin-bottom:8px">Sign up for future events</h2>
 <p>Get brief updates on events, interviews, and projects.</p>
-<form class="newsform" data-news-form action="https://buttondown.com/api/emails/embed-subscribe/echoesoffuturematter" method="post" novalidate>
+<form class="newsform" data-news-form action="https://buttondown.com/api/emails/embed-subscribe/echoesoffuturematter" method="post" target="nl-frame" novalidate>
 <label class="newslabel" for="nl-email">Email</label>
 <div class="newsrow">
 <input class="newsinput" id="nl-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" inputmode="email" aria-describedby="nl-error">
@@ -114,6 +114,8 @@
 </div>
 <p class="formerror" id="nl-error" role="alert" hidden>Enter a valid email address, like name@example.com.</p>
 </form>
+<iframe name="nl-frame" id="nl-frame" title="newsletter signup" style="position:absolute;width:0;height:0;border:0;visibility:hidden"></iframe>
+<p class="notice formok" id="nl-ok" role="status" hidden>Almost there — check your inbox for a confirmation email to finish subscribing.</p>
 <p class="notice">The form submits to our newsletter service; confirm via the double opt-in email. Trouble subscribing? <a href="contact.html">Contact us.</a></p>
 </div></div></section>
 <section class="block" id="dual"><div class="wrap"><h2>From Speculation to Market</h2>

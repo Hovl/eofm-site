@@ -38,14 +38,17 @@ document.addEventListener('DOMContentLoaded',function(){
     bt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});}
 
   // newsletter signup: small email-format gate in front of the form's
-  // native POST to Buttondown. An empty or malformed address gets a visible
-  // error and no submit; a well-formed address submits the form directly to
-  // Buttondown's embed-subscribe endpoint (the POST works with JavaScript
-  // off too). No fetch on the form endpoint.
+  // native POST to Buttondown inside a hidden iframe (target="nl-frame").
+  // An empty or malformed address gets a visible error and no submit; a
+  // well-formed address hides the form, shows the inline confirmation notice
+  // (#nl-ok / .formok), and lets the native POST run inside the hidden iframe
+  // so the visitor stays on the site (the POST works with JavaScript off
+  // too). No fetch on the form endpoint.
   var EMAIL_RE=/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
   document.querySelectorAll('[data-news-form]').forEach(function(form){
     var input=form.querySelector('input[type="email"]');
     var err=form.querySelector('.formerror');
+    var ok=(form.parentElement&&form.parentElement.querySelector('.formok'))||document.getElementById('nl-ok');
     if(!input||!err)return;
     function show(msg){err.textContent=msg;err.hidden=false;input.setAttribute('aria-invalid','true');input.focus();}
     function clear(){err.hidden=true;err.textContent='Enter a valid email address, like name@example.com.';input.removeAttribute('aria-invalid');}
@@ -55,6 +58,8 @@ document.addEventListener('DOMContentLoaded',function(){
       if(!v){e.preventDefault();show('Enter your email address.');return;}
       if(!EMAIL_RE.test(v)){e.preventDefault();show('Enter a valid email address, like name@example.com.');return;}
       clear();
+      form.hidden=true;
+      if(ok){ok.hidden=false;}
     });
   });
 
