@@ -8,7 +8,7 @@
   // Old-link router: every path the original site or earlier build rounds
   // shipped is mapped to its new-structure page and replaced instantly.
   // Works on the github.io project deploy and on a future domain-root deploy.
-  var marker='/eofm-website/';
+  var marker='/eofm-site/';
   var path=location.pathname, at=path.indexOf(marker);
   var root= at>=0 ? marker : '/';
   var key= at>=0 ? path.slice(at+marker.length-1) : path;
