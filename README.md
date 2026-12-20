@@ -1,9 +1,9 @@
 # Echoes of Future Matter — static site rebuild
 
 Rebuild of https://www.echofuturematter.com/ as a self-contained static site on
-GitHub Pages. Design intent per the approved build prompt: preserve the source
-style and texts, restructure for readability, present interviews and events as one
-chronological feed, add conservative interactivity.
+GitHub Pages. Design intent: preserve the source style and texts, restructure
+for readability, present interviews and events as one chronological feed, and add
+conservative interactivity.
 
 ## Pages
 - `/` home — masthead, intro, Speculative Futures of Making, Interviews & Events
@@ -18,8 +18,8 @@ chronological feed, add conservative interactivity.
 - `/events/design-week` — overview + results recap + artifacts + photo gallery
   with lightbox. This is the single gallery home: `/gallery` (and `/gallery.html`)
   redirect here (`events/design-week.html#gallery`).
-- `/events/makers` — event detail page (Q1 open question resolved: self-contained
-  pages from Drive/email source material).
+- `/events/makers` — event detail page (self-contained page compiled from source
+  material).
 
 ## Interactivity (within the conservative style)
 Feed filter (All | Interview | Event + year), gallery lightbox (on both event
@@ -29,7 +29,6 @@ iframe (stay-on-site) with double opt-in. No scroll effects, no carousels outsid
 the galleries.
 
 ## Notes
-- Text preserved verbatim except the build prompt's five allowed corrections and the
-  section-5/section-7 structural normalizations (one date format, one casing rule,
-  heading normalization, paragraph splits). See the build report for the full diff.
+- Text preserved verbatim with minor copy corrections and structural normalizations
+  (one date format, one casing rule, heading normalization, paragraph splits).
 - All images local (no hotlinking).
