@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Echoes of Future Matter — Interviews &amp; Events</title>
+  <subtitle>Interviews with the people shaping material futures, and the events where the conversations happen live.</subtitle>
+  <link href="https://hovl.github.io/eofm-site/feed.xml" rel="self" type="application/atom+xml"/>
+  <link href="https://hovl.github.io/eofm-site/" rel="alternate" type="text/html"/>
+  <id>tag:hovl.github.io,2026:eofm-site</id>
+  <updated>2026-12-19T18:27:46-08:00</updated>
+  <author>
+    <name>Echoes of Future Matter</name>
+    <email>info@echofuturematter.com</email>
+  </author>
+  <entry>
+    <title>Bay Locality: The Future Matter</title>
+    <link href="https://hovl.github.io/eofm-site/events/bay-locality.html"/>
+    <id>tag:hovl.github.io,2026:eofm-site/events/bay-locality.html</id>
+    <updated>2026-12-19T18:27:46-08:00</updated>
+    <published>2026-06-04T00:00:00-08:00</published>
+    <category term="Event"/>
+    <summary>A conversation on design and fabrication rooted in Bay Area place. San Francisco, SF Design Week 2026. June 4, 2026 at Diaspora Hub; results recap with attributed write-up.</summary>
+  </entry>
+  <entry>
+    <title>MAKERS Series: Echoes of Future Matter</title>
+    <link href="https://hovl.github.io/eofm-site/events/makers.html"/>
+    <id>tag:hovl.github.io,2026:eofm-site/events/makers.html</id>
+    <updated>2026-12-19T18:27:46-08:00</updated>
+    <published>2026-04-30T00:00:00-08:00</published>
+    <category term="Event"/>
+    <summary>An evening in the AIASF MAKERS series on the act of making.</summary>
+  </entry>
+  <entry>
+    <title>Sofia Hagen — Interview</title>
+    <link href="https://hovl.github.io/eofm-site/sofia.html"/>
+    <id>tag:hovl.github.io,2026:eofm-site/sofia.html</id>
+    <updated>2026-12-19T18:27:46-08:00</updated>
+    <published>2025-12-02T00:00:00-08:00</published>
+    <category term="Interview"/>
+    <summary>Digital craftsmanship, printable materials, and why she hand-shapes forms before machines take over.</summary>
+  </entry>
+  <entry>
+    <title>Oluseun Taiwo — Interview</title>
+    <link href="https://hovl.github.io/eofm-site/ollu.html"/>
+    <id>tag:hovl.github.io,2026:eofm-site/ollu.html</id>
+    <updated>2026-12-19T18:27:46-08:00</updated>
+    <published>2025-08-05T00:00:00-08:00</published>
+    <category term="Interview"/>
+    <summary>Steel, robotic learning, and why imperfection drives the process.</summary>
+  </entry>
+  <entry>
+    <title>Daghan Cam — Interview</title>
+    <link href="https://hovl.github.io/eofm-site/daghan.html"/>
+    <id>tag:hovl.github.io,2026:eofm-site/daghan.html</id>
+    <updated>2026-12-19T18:27:46-08:00</updated>
+    <published>2025-06-20T00:00:00-08:00</published>
+    <category term="Interview"/>
+    <summary>Computational design, machine artifacts, and nature as a design language.</summary>
+  </entry>
+  <entry>
+    <title>San Francisco Design Week — Event</title>
+    <link href="https://hovl.github.io/eofm-site/events/design-week.html"/>
+    <id>tag:hovl.github.io,2026:eofm-site/events/design-week.html</id>
+    <updated>2026-12-19T18:27:46-08:00</updated>
+    <published>2025-06-05T00:00:00-08:00</published>
+    <category term="Event"/>
+    <summary>Panel and small exhibition on material innovation and poetic design. SF Design Week 2025; includes photo gallery.</summary>
+  </entry>
+</feed>

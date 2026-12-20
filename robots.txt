@@ -1,0 +1,10 @@
+# Echoes of Future Matter — https://hovl.github.io/eofm-site/
+# Default policy: allow all crawlers (status quo — no robots.txt was served before).
+# AI-crawler policy (GPTBot, ClaudeBot, Google-Extended, PerplexityBot, etc.) is
+# a deliberate choice held by the org lead (2026-12-19); no AI-specific rules are
+# set yet. When decided, add named user-agent groups here before the * group
+# (a named group replaces the * rules for that crawler, RFC 9309).
+Sitemap: https://hovl.github.io/eofm-site/sitemap.xml
+
+User-agent: *
+Allow: /

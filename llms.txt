@@ -1,0 +1,26 @@
+# Echoes of Future Matter
+> Echoes of Future Matter (EoFM) is a cultural and artistic research laboratory at the intersection of design, technology, and material innovation. Through exhibitions, panels, and interviews, EoFM brings together artists, designers, technologists, and startups to speculate, experiment, and prototype the futures of making. Rooted in San Francisco's layered ecological and cultural contexts, EoFM explores how emerging technologies can deepen—rather than replace—our connection to materiality. EoFM is the cultural laboratory; The Future Matter (FM) operates as its commercial arm—a design bureau and startup.
+>
+> All interviews and events are listed on the Interviews & Events page. Event pages carry results recaps with attribution where quotes are used. Content is in English. Contact: info@echofuturematter.com.
+
+Base URL: https://hovl.github.io/eofm-site/
+
+## About
+- [Home — Echoes of Future Matter](index.html): Site overview. Speculative Futures of Making, interviews & events feed, newsletter signup, dual engine (EoFM + The Future Matter), and contact.
+- [About — Mission and team](about.html): Mission statement (exhibits, events, research) and team (Alexey Dubov, Andrei Hakhovich, Sergei Egorov, Sasha Baldina).
+- [Interviews & Events](interviews.html): The full feed — every interview and event, newest first.
+- [Newsletter](newsletter.html): Signup for brief updates on events, interviews, and projects (Buttondown, double opt-in).
+- [Contact](about-us-1.html): Get in touch or propose a collaboration.
+
+## Interviews
+- [Interview with Sofia Hagen](sofia.html): Digital craftsmanship, printable materials, and why she hand-shapes forms before machines take over. December 2, 2025.
+- [Interview with Oluseun Taiwo](ollu.html): Steel, robotic learning, and why imperfection drives the process. August 5, 2025.
+- [Interview with Daghan Cam](daghan.html): Computational design, machine artifacts, and nature as a design language. June 20, 2025.
+
+## Events
+- [Bay Locality: The Future Matter](events/bay-locality.html): A conversation on design and fabrication rooted in Bay Area place. SF Design Week 2026, June 4, 2026, Diaspora Hub, San Francisco. Includes key themes, participants, venue, and a results recap quoting the co-authored write-up with attribution.
+- [MAKERS Series: Echoes of Future Matter](events/makers.html): An evening in the AIASF MAKERS series on the act of making. April 30, 2026.
+- [San Francisco Design Week](events/design-week.html): Panel and small exhibition on material innovation and poetic design. SF Design Week 2025, June 5, 2025. Includes artifacts and the photo gallery.
+
+## Syndication
+- [Atom feed of interviews and events](feed.xml): Machine-readable feed of every interview and event, newest first.
